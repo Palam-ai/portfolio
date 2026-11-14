@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { X, Check, ArrowUpRight } from "lucide-react";
+import { X, Check, ArrowUpRight, ChevronDown } from "lucide-react";
 import { profile } from "@/lib/content";
 
 const EVT = "af:book";
 const PURPOSES = ["Freelance project", "Full-time role", "Contract or consulting", "Something else"];
-const EMPTY = { name: "", email: "", org: "", purpose: "" };
+const EMPTY = { name: "", email: "", org: "", phone: "", purpose: "", note: "" };
 
 // Any "Book a call" control. Without JavaScript it is a plain link to Calendly;
 // with it, the click opens the short form first.
@@ -46,20 +46,22 @@ export default function BookingDialog() {
 
   function submit(e) {
     e.preventDefault();
-    const name = v.name.trim(), email = v.email.trim(), org = v.org.trim();
+    const name = v.name.trim(), email = v.email.trim(), org = v.org.trim(), phone = v.phone.trim(), note = v.note.trim();
     const next = {};
     if (!name) next.name = "Enter your name.";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) next.email = "Enter an email like you@company.com.";
+    if (phone && !/^[+()\-.\s\d]{7,20}$/.test(phone)) next.phone = "Enter a phone number, or leave it empty.";
     if (!v.purpose) next.purpose = "Choose what the call is about.";
     setErr(next);
-    const first = ["name", "email", "purpose"].find((k) => next[k]);
+    const first = ["name", "email", "phone", "purpose"].find((k) => next[k]);
     if (first) {
-      const el = document.getElementById(first === "purpose" ? "bk-purpose-0" : "bk-" + first);
+      const el = document.getElementById("bk-" + first);
       if (el) el.focus();
       return;
     }
     // Calendly pre-fills name and email, and puts a1 into the event's first question.
-    const q = new URLSearchParams({ name, email, a1: `Purpose: ${v.purpose}${org ? ` | Organization: ${org}` : ""}` });
+    const extra = [org && `Organization: ${org}`, phone && `Phone: ${phone}`, note && `Note: ${note}`].filter(Boolean);
+    const q = new URLSearchParams({ name, email, a1: ["Purpose: " + v.purpose, ...extra].join(" | ") });
     setUrl(`${profile.calendly}?${q.toString()}`);
     setStep("done");
   }
@@ -93,24 +95,40 @@ export default function BookingDialog() {
             {err.email && <span className="bk__err" id="bk-email-err">{err.email}</span>}
           </div>
 
-          <div className="bk__field">
-            <label htmlFor="bk-org">Organization <span className="bk__opt">Optional</span></label>
-            <input id="bk-org" type="text" autoComplete="organization" value={v.org} onChange={set("org")} />
+          <div className="bk__row">
+            <div className="bk__field">
+              <label htmlFor="bk-org">Organization <span className="bk__opt">Optional</span></label>
+              <input id="bk-org" type="text" autoComplete="organization" value={v.org} onChange={set("org")} />
+            </div>
+            <div className="bk__field">
+              <label htmlFor="bk-phone">Phone <span className="bk__opt">Optional</span></label>
+              <input id="bk-phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98765 43210"
+                value={v.phone} onChange={set("phone")}
+                aria-invalid={!!err.phone} aria-describedby={err.phone ? "bk-phone-err" : undefined} />
+              {err.phone && <span className="bk__err" id="bk-phone-err">{err.phone}</span>}
+            </div>
           </div>
 
-          <fieldset className="bk__field bk__purpose" aria-describedby={err.purpose ? "bk-purpose-err" : undefined}>
-            <legend>What is the call about?</legend>
-            <div className="bk__pills">
-              {PURPOSES.map((p, i) => (
-                <label key={p} className="bk__pill">
-                  <input id={`bk-purpose-${i}`} type="radio" name="purpose" value={p}
-                    checked={v.purpose === p} onChange={set("purpose")} />
-                  <span>{p}</span>
-                </label>
-              ))}
-            </div>
+          <div className="bk__field">
+            <label htmlFor="bk-purpose">What is the call about?</label>
+            <span className="bk__select">
+              <select id="bk-purpose" value={v.purpose} onChange={set("purpose")}
+                aria-invalid={!!err.purpose} aria-describedby={err.purpose ? "bk-purpose-err" : undefined}>
+                <option value="" disabled>Choose one</option>
+                {PURPOSES.map((p) => <option key={p} value={p}>{p}</option>)}
+              </select>
+              <ChevronDown size={17} aria-hidden="true" />
+            </span>
             {err.purpose && <span className="bk__err" id="bk-purpose-err">{err.purpose}</span>}
-          </fieldset>
+          </div>
+
+          {v.purpose === "Something else" && (
+            <div className="bk__field">
+              <label htmlFor="bk-note">Tell me a little more <span className="bk__opt">Optional</span></label>
+              <textarea id="bk-note" rows={3} maxLength={300} value={v.note} onChange={set("note")}
+                placeholder="A sentence or two about what you have in mind." />
+            </div>
+          )}
 
           <button type="submit" className="btn btn--primary bk__submit">Continue to calendar</button>
         </form>

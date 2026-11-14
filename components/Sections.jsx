@@ -104,7 +104,7 @@ export function About() {
   return (
     <section className="section section--tint about" id="about">
       <div className="wrap">
-        <div className="about__img"><img src="casual.jpg" alt={profile.name} width="800" height="1000" /></div>
+        <div className="about__img"><img src="casual.jpg" alt={profile.name} width="840" height="1260" /></div>
         <div className="about__text">
           <p className="eyebrow">About me</p>
           <h2 style={{ margin: "14px 0 18px" }}>A bit about me</h2>
