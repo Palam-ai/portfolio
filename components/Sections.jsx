@@ -4,6 +4,7 @@ import {
 } from "@/lib/content";
 import { Icon } from "./Icons";
 import { CarFront, BookOpen, LineChart, AppWindow, Workflow, Bot, Database, LifeBuoy } from "lucide-react";
+import { BookCallButton } from "./Booking";
 
 const hobbyIcon = { car: CarFront, book: BookOpen, chart: LineChart };
 const svcIcon = { app: AppWindow, flow: Workflow, agent: Bot, data: Database, support: LifeBuoy };
@@ -22,7 +23,7 @@ export function Hero() {
           <p className="hero__role">{profile.title} · {profile.location}</p>
           <p className="hero__sub">{profile.tagline}</p>
           <div className="hero__cta">
-            <a className="btn btn--primary" href={profile.calendly} target="_blank" rel="noopener">Book a 30-min call <Icon name="arrow" size={16} /></a>
+            <BookCallButton>Book a 30-min call <Icon name="arrow" size={16} /></BookCallButton>
             <a className="btn btn--ghost" href="#work">See my work</a>
           </div>
         </div>
@@ -172,12 +173,22 @@ export function Credentials() {
             <div className="cred-col" key={col.issuer}>
               <h3>{col.issuer}</h3>
               {col.items.map((it) => (
-                <div className={cls(col.issuer)} key={it.code}>
-                  {it.logo
-                    ? <div className="badge badge--logo"><img src={it.logo} alt="" width="40" height="40" loading="lazy" /></div>
-                    : <div className="badge">{it.code}</div>}
-                  <div className="t">{it.name}<span className="code">{it.code}</span></div>
-                </div>
+                <details className={cls(col.issuer)} key={it.code}>
+                  <summary className="cred-summary">
+                    {it.logo
+                      ? <span className="badge badge--logo"><img src={it.logo} alt="" width="40" height="40" loading="lazy" /></span>
+                      : <span className="badge">{it.code}</span>}
+                    <span className="t">{it.name}<span className="code">{it.code}</span></span>
+                  </summary>
+                  <div className="cred__detail">
+                    <p>Issued by {col.issuer.split(" — ")[0]}</p>
+                    {it.verifyUrl && (
+                      <a className="btn btn--primary" href={it.verifyUrl} target="_blank" rel="noopener noreferrer">
+                        Verify this credential <Icon name="arrow" size={16} />
+                      </a>
+                    )}
+                  </div>
+                </details>
               ))}
             </div>
           ))}
