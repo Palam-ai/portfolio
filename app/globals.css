@@ -211,8 +211,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .exp-group h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .tiles{display:flex;flex-wrap:wrap;gap:10px}
 .tile{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 8px;font-size:.9rem;font-weight:500;box-shadow:var(--shadow)}
-.tile .logoplate{width:30px;height:30px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden;padding:4px}
+.tile .logoplate{width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#fff,#edf2fb);border:1px solid #dce4f2;display:grid;place-items:center;flex:none;overflow:hidden;padding:4px;transform:perspective(220px) rotateX(9deg) rotateY(-12deg);box-shadow:0 2px 0 #d4deed,0 5px 0 #c2cfe3,0 9px 13px -7px rgba(15,27,51,.42);transition:transform .28s cubic-bezier(.22,.9,.3,1),box-shadow .28s ease}
 .tile .logoplate img{width:100%;height:100%;object-fit:contain}
+.tile:hover .logoplate,.tile:focus-within .logoplate{transform:perspective(220px) translateY(-4px) rotateX(0) rotateY(0) scale(1.06);box-shadow:0 2px 0 #d4deed,0 5px 0 #c2cfe3,0 13px 18px -7px rgba(15,27,51,.38)}
 .tile .dot{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--teal));flex:none;opacity:.85}
 
 /* ---------- work / use cases ---------- */
@@ -260,9 +261,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cred .badge{flex:none;width:52px;height:38px;border-radius:9px;display:grid;place-items:center;font-family:var(--font-mono);font-weight:600;font-size:.64rem;color:#fff;background:linear-gradient(145deg,var(--blue),var(--blue-700));letter-spacing:.01em}
 .cred--gh .badge{background:linear-gradient(145deg,#2b3440,#11161c)}
 .cred--ai .badge{background:linear-gradient(145deg,var(--teal),#0a8d87)}
-.cred .badge--logo{width:52px;height:52px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.cred .badge--logo{width:52px;height:52px;padding:7px;background:linear-gradient(145deg,#fff,#edf2fb);border:1px solid #dce4f2;border-radius:12px;transform:perspective(300px) rotateX(8deg) rotateY(-11deg);box-shadow:0 2px 0 #d4deed,0 5px 0 #c2cfe3,0 10px 15px -7px rgba(15,27,51,.42);transition:transform .28s cubic-bezier(.22,.9,.3,1),box-shadow .28s ease}
 .cred--gh .badge--logo,.cred--ai .badge--logo{background:#fff}
 .cred .badge--logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cred:hover .badge--logo,.cred:focus-within .badge--logo{transform:perspective(300px) translateY(-4px) rotateX(0) rotateY(0) scale(1.04);box-shadow:0 2px 0 #d4deed,0 5px 0 #c2cfe3,0 14px 18px -7px rgba(15,27,51,.4)}
 .cred .t{font-weight:600;font-size:.88rem;line-height:1.3;display:flex;flex-direction:column;gap:3px}
 .cred .t .code{font-family:var(--font-mono);font-weight:500;font-size:.64rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
 .cred{display:block;padding:0;overflow:hidden}
