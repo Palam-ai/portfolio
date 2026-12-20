@@ -5,6 +5,7 @@ import {
 import { Icon } from "./Icons";
 import { CarFront, BookOpen, LineChart, AppWindow, Workflow, Bot, Database, LifeBuoy } from "lucide-react";
 import { BookCallButton } from "./Booking";
+import { AnimatedHeadline, TiltPhoto } from "./Motion";
 
 const hobbyIcon = { car: CarFront, book: BookOpen, chart: LineChart };
 const svcIcon = { app: AppWindow, flow: Workflow, agent: Bot, data: Database, support: LifeBuoy };
@@ -19,7 +20,7 @@ export function Hero() {
             <span className="chip">Microsoft Power Platform · Azure · Agentic AI</span>
           </div>
           <p className="hero__greet">Hi, I'm <span className="hero__nm">{profile.name}</span>.</p>
-          <h1>I forge manual work into <span className="grad">reliable enterprise systems</span>.</h1>
+          <AnimatedHeadline />
           <p className="hero__role">{profile.title} · {profile.location}</p>
           <p className="hero__sub">{profile.tagline}</p>
           <div className="hero__cta">
@@ -27,10 +28,7 @@ export function Hero() {
             <a className="btn btn--ghost" href="#work">See my work</a>
           </div>
         </div>
-        <div className="hero__photo">
-          <div className="frame"><img src="hero.jpg" alt={profile.name} width="866" height="1172" /></div>
-          <div className="pill"><div className="k">Experience</div><div className="v">5+ years</div></div>
-        </div>
+        <TiltPhoto name={profile.name} />
       </div>
     </section>
   );
@@ -74,13 +72,35 @@ export function WhatIDo() {
 }
 
 export function Expertise() {
+  const overviewOrder = ["AI enhancement", "Microsoft Power Platform", "Business process automation", "Azure", "Programming Languages"];
+  const overviewGroups = [...expertise].sort(
+    (first, second) => overviewOrder.indexOf(first.group) - overviewOrder.indexOf(second.group),
+  );
+
   return (
     <section className="section section--tint" id="expertise">
       <div className="wrap">
-        <div className="head">
-          <p className="eyebrow">Tech expertise</p>
-          <h2>The tools I build with</h2>
-          <p>Grouped by where they sit in the stack, from low-code to code.</p>
+        <div className="expertise-intro">
+          <div className="head">
+            <p className="eyebrow">Tech expertise</p>
+            <h2>The tools I build with</h2>
+            <p>Grouped by where they sit in the stack, from low-code to code.</p>
+          </div>
+          <div className="expertise-overview">
+            <div className="stack-visual" aria-hidden="true">
+              {overviewGroups.map((group) => (
+                <span className="stack-visual__layer" key={group.group} />
+              ))}
+            </div>
+            <ul className="expertise-overview__list">
+              {overviewGroups.map((group) => (
+                <li key={group.group}>
+                  <span>{group.group}</span>
+                  <span className="expertise-overview__count">{group.items.length}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         {expertise.map((g) => (
           <div className="exp-group" key={g.group}>
@@ -113,22 +133,32 @@ export function Work() {
         </div>
         <div className="cases">
           {useCases.map((c) => (
-            <article className="case" key={c.title}>
-              {c.image && <div className="case__img"><img src={c.image} alt={c.title} width="640" height="400" loading="lazy" /></div>}
-              <div className="case__body">
-                <span className="tag">{c.tag}</span>
-                <h3>{c.title}</h3>
-                <p className="blurb">{c.body}</p>
-                {c.metrics && c.metrics.length > 0 && (
-                  <div className="metrics">
-                    {c.metrics.map((m, i) => (
-                      <div key={i}><div className="m">{m.value}</div><div className="c">{m.label}</div></div>
-                    ))}
-                  </div>
-                )}
-                <div className="stack">{c.stack.map((s) => <b key={s}>{s}</b>)}</div>
+            <details className="case" key={c.title} name="use-cases">
+              <summary className="case__summary">
+                {c.image && <img src={c.image} alt="" width="128" height="96" loading="lazy" />}
+                <span className="case__summary-copy">
+                  <span className="tag">{c.tag}</span>
+                  <strong>{c.title}</strong>
+                </span>
+                <span className="case__toggle" aria-hidden="true" />
+              </summary>
+              <div className="case__expanded">
+                {c.image && <img className="case__expanded-image" src={c.image} alt={c.title} width="640" height="400" loading="lazy" />}
+                <div className="case__expanded-copy">
+                  <span className="tag">{c.tag}</span>
+                  <h3>{c.title}</h3>
+                  <p className="blurb">{c.body}</p>
+                  {c.metrics && c.metrics.length > 0 && (
+                    <div className="metrics">
+                      {c.metrics.map((m, i) => (
+                        <div key={i}><div className="m">{m.value}</div><div className="c">{m.label}</div></div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="stack">{c.stack.map((s) => <b key={s}>{s}</b>)}</div>
+                </div>
               </div>
-            </article>
+            </details>
           ))}
         </div>
       </div>
@@ -173,7 +203,7 @@ export function Credentials() {
             <div className="cred-col" key={col.issuer}>
               <h3>{col.issuer}</h3>
               {col.items.map((it) => (
-                <details className={cls(col.issuer)} key={it.code}>
+                <details className={cls(col.issuer)} key={it.code} name="credentials">
                   <summary className="cred-summary">
                     {it.logo
                       ? <span className="badge badge--logo"><img src={it.logo} alt="" width="40" height="40" loading="lazy" /></span>
